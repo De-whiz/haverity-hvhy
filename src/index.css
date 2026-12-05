@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 213 29% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 29% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 29% 20%;
+    --primary: 217 46% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 40% 95%;
+    --secondary-foreground: 217 46% 22%;
+    --muted: 210 24% 96%;
+    --muted-foreground: 214 12% 52%;
+    --accent: 119 78% 22%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 68% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 155 72% 35%;
+    --success-foreground: 0 0% 100%;
+    --warning: 37 88% 59%;
+    --warning-foreground: 30 60% 15%;
+    --border: 214 25% 90%;
+    --input: 214 25% 88%;
+    --ring: 217 46% 22%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-navy;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-border bg-card shadow-card;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table thead th {
+    @apply whitespace-nowrap border-b border-border bg-muted/60 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-border/70 px-4 py-3 align-middle;
+  }
+
+  .data-table tbody tr:hover {
+    @apply bg-muted/40;
+  }
+
+  .hero-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(30, 50, 82, 0.08) 1px,
+      transparent 0
+    );
+    background-size: 26px 26px;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* html5-qrcode injects its own markup; keep it tidy */
+#hvhy-qr-reader {
+  border: none !important;
+}
+#hvhy-qr-reader video {
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+#hvhy-qr-reader img[alt="Info icon"],
+#hvhy-qr-reader img[alt="Camera based scan"] {
+  display: none;
+}
