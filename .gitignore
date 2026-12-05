@@ -1,11 +1,16 @@
 node_modules
 dist
 dist-ssr
+coverage
+.cache
+.vercel
 *.local
 .env
 .env.*
 !.env.example
 .DS_Store
 *.log
+*.tsbuildinfo
+.idea
 .vscode/*
 !.vscode/extensions.json
